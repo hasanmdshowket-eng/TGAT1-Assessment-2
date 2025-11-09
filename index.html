@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TGAT1 Collocation Mastery — Elite Prep</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #0f172a, #111827, #1f2937);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56,189,248,0.12);
+      --accent-alt: #a855f7;
+      --danger: #f97316;
+      --correct: #22c55e;
+      --incorrect: #ef4444;
+      --text-main: #e5e7eb;
+      --text-soft: #9ca3af;
+      --card-bg: rgba(15,23,42,0.98);
+      --border-soft: rgba(148,163,253,0.2);
+      --radius-xl: 18px;
+      --shadow-soft: 0 18px 40px rgba(15,23,42,0.9);
+      --transition-fast: 0.18s ease-out;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-main);
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 16px 40px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 16px 16px 14px;
+      margin: -32px -16px 24px;
+      backdrop-filter: blur(18px);
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.18), transparent 55%) rgba(9,9,11,0.88);
+      border-bottom: 1px solid rgba(148,163,253,0.14);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 18px;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span.icon {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: radial-gradient(circle, var(--accent), transparent);
+      box-shadow: 0 0 16px var(--accent);
+    }
+
+    .header-title {
+      font-weight: 600;
+      font-size: 15px;
+      color: #e5e7eb;
+    }
+
+    .header-sub {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .header-actions {
+      margin-left: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(148,163,253,0.4);
+      background: radial-gradient(circle at top, rgba(56,189,248,0.12), transparent);
+      color: var(--accent);
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all var(--transition-fast);
+    }
+
+    .btn span.dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .btn:hover {
+      background: var(--accent-soft);
+      box-shadow: 0 0 16px rgba(56,189,248,0.18);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      border-color: rgba(148,163,253,0.16);
+      color: var(--text-soft);
+      background: transparent;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin: 0 0 6px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.96);
+      border: 1px solid rgba(148,163,253,0.3);
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .intro {
+      font-size: 13px;
+      color: var(--text-soft);
+      max-width: 720px;
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 2.4fr) minmax(260px, 1.2fr);
+      gap: 18px;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      padding: 14px 14px 14px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: radial-gradient(circle at top, rgba(56,189,248,0.04), transparent 65%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .card h2 {
+      font-size: 16px;
+      margin: 0 0 4px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .card h3 {
+      font-size: 14px;
+      margin: 12px 0 6px;
+      font-weight: 600;
+      color: var(--accent-alt);
+    }
+
+    .card p,
+    .card ul {
+      font-size: 12px;
+      color: var(--text-soft);
+      line-height: 1.6;
+      margin: 4px 0;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.98);
+      border: 1px solid rgba(148,163,253,0.3);
+      font-size: 10px;
+      color: var(--accent);
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 10px 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #e5e7eb;
+    }
+
+    .section-sub {
+      font-size: 11px;
+      color: var(--text-soft);
+      margin-bottom: 8px;
+    }
+
+    .questions-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .q-card {
+      background: radial-gradient(circle at top left, rgba(56,189,248,0.06), transparent)
+                  radial-gradient(circle at bottom right, rgba(168,85,247,0.04), transparent);
+      background-color: rgba(9,9,11,0.98);
+      border-radius: 16px;
+      padding: 9px 9px 8px;
+      border: 1px solid rgba(75,85,99,0.9);
+      position: relative;
+      transition: all var(--transition-fast);
+    }
+
+    .q-card:hover {
+      box-shadow: 0 10px 28px rgba(15,23,42,0.9);
+      transform: translateY(-2px);
+      border-color: rgba(148,163,253,0.6);
+    }
+
+    .q-label {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .q-text {
+      font-size: 11px;
+      color: #e5e7eb;
+      margin-bottom: 4px;
+    }
+
+    .options {
+      margin-top: 2px;
+    }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin: 2px 0;
+      font-size: 10px;
+      color: var(--text-soft);
+      cursor: pointer;
+      padding: 3px 6px;
+      border-radius: 999px;
+      transition: all var(--transition-fast);
+    }
+
+    .option input {
+      margin-top: 2px;
+      cursor: pointer;
+    }
+
+    .option:hover {
+      background: rgba(17,24,39,0.98);
+      color: #e5e7eb;
+    }
+
+    .q-card.correct {
+      border-color: rgba(34,197,94,0.9);
+      box-shadow: 0 0 16px rgba(34,197,94,0.22);
+    }
+
+    .q-card.incorrect {
+      border-color: rgba(248,115,22,0.9);
+      box-shadow: 0 0 16px rgba(248,115,22,0.24);
+    }
+
+    .explanation {
+      font-size: 9px;
+      margin-top: 3px;
+      padding-top: 3px;
+      border-top: 1px dashed rgba(75,85,99,0.9);
+      color: var(--text-soft);
+      display: none;
+    }
+
+    .explanation span {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .pill-small {
+      font-size: 8px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      margin-left: 4px;
+      border: 1px solid rgba(75,85,99,0.9);
+      color: var(--accent-alt);
+    }
+
+    /* Open-ended */
+    .open-card {
+      background: rgba(9,9,11,0.98);
+      border-radius: 14px;
+      padding: 8px 9px 7px;
+      border: 1px solid rgba(75,85,99,0.9);
+      margin-bottom: 6px;
+      transition: all var(--transition-fast);
+    }
+
+    .open-card:hover {
+      box-shadow: 0 8px 24px rgba(15,23,42,0.9);
+      transform: translateY(-1px);
+      border-color: rgba(148,163,253,0.6);
+    }
+
+    .open-label {
+      font-size: 9px;
+      color: var(--accent);
+      margin-bottom: 2px;
+    }
+
+    .open-text {
+      font-size: 11px;
+      color: #e5e7eb;
+      margin-bottom: 3px;
+    }
+
+    .open-input {
+      width: 100%;
+      padding: 4px 6px;
+      border-radius: 9px;
+      border: 1px solid rgba(75,85,99,0.9);
+      background: rgba(9,9,11,0.98);
+      color: var(--text-main);
+      font-size: 10px;
+      outline: none;
+      transition: all var(--transition-fast);
+    }
+
+    .open-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 12px rgba(56,189,248,0.2);
+    }
+
+    .open-card.correct {
+      border-color: rgba(34,197,94,0.9);
+    }
+
+    .open-card.incorrect {
+      border-color: rgba(248,115,22,0.9);
+    }
+
+    .open-explanation {
+      font-size: 8px;
+      margin-top: 3px;
+      color: var(--text-soft);
+      display: none;
+    }
+
+    /* Report */
+    #report {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      background: radial-gradient(circle at top, rgba(56,189,248,0.12), transparent)
+                  rgba(9,9,11,0.98);
+      border: 1px solid rgba(148,163,253,0.4);
+      box-shadow: var(--shadow-soft);
+      font-size: 10px;
+      color: var(--text-soft);
+      display: none;
+    }
+
+    .report-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .stat-box {
+      padding: 6px 8px;
+      border-radius: 12px;
+      background: rgba(10,16,30,0.98);
+      border: 1px solid rgba(75,85,99,0.9);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-size: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--text-soft);
+    }
+
+    .stat-value {
+      font-size: 13px;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .stat-sub {
+      font-size: 8px;
+      color: var(--accent-alt);
+    }
+
+    .report-section-title {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 4px;
+      margin-bottom: 2px;
+    }
+
+    .report-list {
+      font-size: 8px;
+      line-height: 1.5;
+      max-height: 160px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 8px;
+      border: 1px solid rgba(75,85,99,0.9);
+      margin-right: 4px;
+      margin-top: 2px;
+      color: var(--accent);
+    }
+
+    .tag span.bullet {
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .legend {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 8px;
+      margin-top: 4px;
+      color: var(--text-soft);
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dot-c {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--correct);
+    }
+
+    .dot-i {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--incorrect);
+    }
+
+    .dot-m {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    @media (max-width: 768px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      header {
+        position: static;
+        margin-bottom: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="logo">
+      <span class="icon"></span>
+      TGAT1 Elite Collocation Lab
+    </div>
+    <div>
+      <div class="header-title">Top 0.5% Benchmark • Collocation Precision Test</div>
+      <div class="header-sub">35 MCQs + 15 Short Answers • Verb–Noun • Adj–Prep • Verb–Prep • Auto-Grading & Detailed Report</div>
+    </div>
+    <div class="header-actions">
+      <button class="btn" onclick="scrollToSection('mcq-section')">
+        <span class="dot"></span> MCQ Zone
+      </button>
+      <button class="btn" onclick="scrollToSection('open-section')">
+        <span class="dot"></span> Open-ended Zone
+      </button>
+      <button class="btn" onclick="gradeAll()">
+        <span class="dot"></span> Grade All & Report
+      </button>
+      <button class="btn btn-ghost" onclick="resetAll()">
+        Reset
+      </button>
+    </div>
+  </header>
+
+  <section>
+    <div class="pill">
+      🎯 Target: Only the sharpest ~25 of 5,000 reach ≥90%
+    </div>
+    <h1>TGAT1 Collocation Mastery Assessment</h1>
+    <p class="intro">
+      This interactive set mirrors selective TGAT1 difficulty. It focuses on high-impact collocations used in 
+      Question–Response, Text Completion, and formal academic/admin contexts. Complete all sections, then generate
+      an automatic performance report with strengths, weaknesses, and review points.
+    </p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>How to Use This Test</h2>
+        <p>
+          • <strong>Section A:</strong> 35 MCQs (knowledge, guidelines, matching, situational).<br/>
+          • <strong>Section B:</strong> 15 short answers (1–2 words or one precise sentence).<br/>
+          • <strong>Goal:</strong> Elite benchmark — aim for <strong>≥ 90%</strong> with minimal guesses.
+        </p>
+        <h3>Scoring & Insight</h3>
+        <ul>
+          <li>MCQs: 35 items → 35 pts</li>
+          <li>Open-ended: 15 items → 15 pts</li>
+          <li>System gives:
+            <span class="pill-small">Total %</span>
+            <span class="pill-small">Per-section scores</span>
+            <span class="pill-small">Item-by-item feedback</span>
+          </li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Focus Zones</h2>
+        <p>Questions are engineered around real TGAT1-style collocation pressure points:</p>
+        <div class="badge"><span>✓</span> Verb–Noun: make/take/have/meet/issue/file...</div>
+        <div class="badge"><span>✓</span> Adj–Prep: familiar with, responsible for, interested in...</div>
+        <div class="badge"><span>✓</span> Verb–Prep: rely on, apply for, comply with, benefit from...</div>
+        <p>
+          Expect subtle distractors that are grammatical but not natural. High performers identify both
+          accurate collocations and appropriate register (formal vs neutral).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MCQ SECTION -->
+  <section id="mcq-section">
+    <div class="section-title">Section A — 35 MCQs (Elite Collocation Precision)</div>
+    <div class="section-sub">
+      Answer all questions. Many distractors look “OK” but are not strong TGAT1-level collocations.
+    </div>
+    <div id="mcq-container" class="questions-wrapper"></div>
+  </section>
+
+  <!-- OPEN-ENDED SECTION -->
+  <section id="open-section">
+    <div class="section-title">Section B — 15 Short Answers (Active Recall)</div>
+    <div class="section-sub">
+      Write 1–2 words or a concise sentence. Auto-checking uses key patterns; teachers can manually override if needed.
+    </div>
+    <div id="open-container"></div>
+  </section>
+
+  <!-- REPORT -->
+  <section id="report">
+    <div class="report-title">Performance Report — TGAT1 Collocation Mastery</div>
+    <div class="report-grid">
+      <div class="stat-box">
+        <div class="stat-label">MCQ SCORE</div>
+        <div class="stat-value" id="mcq-score">- / 35</div>
+        <div class="stat-sub" id="mcq-percent">Complete the test to view.</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">OPEN-ENDED SCORE</div>
+        <div class="stat-value" id="open-score">- / 15</div>
+        <div class="stat-sub" id="open-percent">Complete the test to view.</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">TOTAL PERFORMANCE</div>
+        <div class="stat-value" id="total-score">- / 50</div>
+        <div class="stat-sub" id="total-percent">Elite target: ≥ 90%</div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span><span class="dot-c"></span> Correct</span>
+      <span><span class="dot-i"></span> Incorrect / flagged</span>
+      <span><span class="dot-m"></span> Key improvement signals</span>
+    </div>
+
+    <div class="report-section-title">A. MCQ Review — Items to Revisit</div>
+    <div id="mcq-report" class="report-list"></div>
+
+    <div class="report-section-title">B. Open-ended Review — Suggested Corrections</div>
+    <div id="open-report" class="report-list"></div>
+
+    <div class="report-section-title">Summary Tags</div>
+    <div id="tag-summary"></div>
+  </section>
+</div>
+
+<script>
+  // ========== DATA: MCQs ==========
+  const mcqQuestions = [
+    {
+      id: 1,
+      text: "In TGAT1-level English, a collocation is best described as:",
+      options: [
+        "Any two English words used together at least once",
+        "A fixed idiom whose meaning is completely different from the words",
+        "A natural combination of words that frequently occur together",
+        "A grammar rule about tenses only"
+      ],
+      correct: 2,
+      explanation: "Collocations are frequent natural pairings, e.g. make a decision, heavy rain."
+    },
+    {
+      id: 2,
+      text: "Which underlined phrase is the most natural collocation?",
+      options: [
+        "We must do a decision by Friday.",
+        "We must make a decision by Friday.",
+        "We must create a decision by Friday.",
+        "We must build a decision by Friday."
+      ],
+      correct: 1,
+      explanation: "\"Make a decision\" is the standard verb–noun collocation."
+    },
+    {
+      id: 3,
+      text: "Which phrase fits a formal university notice best?",
+      options: [
+        "do a reservation",
+        "make a booking",
+        "create a booking",
+        "fix a reservation"
+      ],
+      correct: 1,
+      explanation: "\"Make a booking / reservation\" is natural in formal contexts."
+    },
+    {
+      id: 4,
+      text: "Which statement about collocations is correct?",
+      options: [
+        "Any grammatically possible phrase is a good collocation.",
+        "Collocations are chosen mainly by direct translation.",
+        "Collocation choice often separates natural from unnatural English.",
+        "Collocations are tested only in speaking, never in reading."
+      ],
+      correct: 2,
+      explanation: "Collocations distinguish natural, high-level usage from literal translation."
+    },
+    {
+      id: 5,
+      text: "\"Comply with the regulations\" is an example of:",
+      options: [
+        "Verb–Noun collocation",
+        "Adjective–Preposition collocation",
+        "Verb–Preposition collocation",
+        "Noun–Noun collocation"
+      ],
+      correct: 2,
+      explanation: "Main pattern tested is verb + preposition: comply with."
+    },
+    {
+      id: 6,
+      text: "Which phrase is least acceptable in formal exam English?",
+      options: [
+        "meet the requirements",
+        "issue a refund",
+        "file a complaint",
+        "make a homework"
+      ],
+      correct: 3,
+      explanation: "We do homework / hand in homework; \"make a homework\" is wrong."
+    },
+    {
+      id: 7,
+      text: "Which is the best collocation for a customer service email?",
+      options: [
+        "We will do a refund within 7 days.",
+        "We will issue a refund within 7 days.",
+        "We will construct a refund within 7 days.",
+        "We will prepare a refund within 7 days."
+      ],
+      correct: 1,
+      explanation: "\"Issue a refund\" is standard in formal communication."
+    },
+    {
+      id: 8,
+      text: "In TGAT1, collocation sensitivity is most crucial in:",
+      options: [
+        "Only spelling sections",
+        "Question–Response and Text Completion items",
+        "Only long reading passages with translation",
+        "Listening-only tasks"
+      ],
+      correct: 1,
+      explanation: "Natural replies and cloze gaps rely heavily on collocations."
+    },
+    // True/False (A=True, B=False)
+    {
+      id: 9,
+      text: "“Responsible for” is the standard pattern to show duty.",
+      options: ["True", "False"],
+      correct: 0,
+      explanation: "We say responsible for + noun/gerund."
+    },
+    {
+      id: 10,
+      text: "“Interested on environmental science” is preferred in formal English.",
+      options: ["True", "False"],
+      correct: 1,
+      explanation: "Correct: interested in."
+    },
+    {
+      id: 11,
+      text: "\"Rely on\" and \"depend on\" are correct; \"rely to\" is not.",
+      options: ["True", "False"],
+      correct: 0,
+      explanation: "\"Rely on\" is the fixed collocation."
+    },
+    {
+      id: 12,
+      text: "\"Meet the requirements\" and \"satisfy the requirements\" are acceptable; \"fit the requirements\" is less standard in criteria language.",
+      options: ["True", "False"],
+      correct: 0,
+      explanation: "High-stakes criteria usually use meet/satisfy the requirements."
+    },
+    {
+      id: 13,
+      text: "\"She is responsible of the project\" is standard.",
+      options: ["True", "False"],
+      correct: 1,
+      explanation: "Incorrect; must be responsible for."
+    },
+    {
+      id: 14,
+      text: "In notices, “Students are required to submit the form” is more natural than “Students must to submit the form”.",
+      options: ["True", "False"],
+      correct: 0,
+      explanation: "\"Must to\" is ungrammatical; required to is natural and formal."
+    },
+    {
+      id: 15,
+      text: "\"Apply for a scholarship\" and \"apply to a university\" are both common.",
+      options: ["True", "False"],
+      correct: 0,
+      explanation: "Patterns differ by object but both are correct."
+    },
+    // Matching via MCQ
+    {
+      id: 16,
+      text: "Which set is fully correct?",
+      options: [
+        "make a decision / pay attention / take an exam",
+        "do a decision / pay attention / take an exam",
+        "make attention / take an exam / pay a decision",
+        "make a decision / pay an attention / take an exam"
+      ],
+      correct: 0,
+      explanation: "Only set A uses all strong collocations."
+    },
+    {
+      id: 17,
+      text: "Which adjective–preposition set is fully correct?",
+      options: [
+        "familiar to the system / satisfied from the result",
+        "familiar with the system / satisfied with the result",
+        "familiar in the system / satisfied about the result",
+        "familiar with the system / satisfied from the result"
+      ],
+      correct: 1,
+      explanation: "familiar with; satisfied with."
+    },
+    {
+      id: 18,
+      text: "Which verb–preposition set is fully correct?",
+      options: [
+        "rely in / complain on / participate to",
+        "rely on / complain for / participate in",
+        "rely on / complain about / participate in",
+        "rely at / complain about / participate on"
+      ],
+      correct: 2,
+      explanation: "rely on, complain about, participate in."
+    },
+    {
+      id: 19,
+      text: "Which set is fully correct for formal admin contexts?",
+      options: [
+        "issue a refund / file a complaint / comply with regulations",
+        "make a refund / open a complaint / comply to regulations",
+        "issue refund / complain a file / obey with regulations",
+        "return a refund / launch a complaint / obey regulations with"
+      ],
+      correct: 0,
+      explanation: "Standard legal/official collocations."
+    },
+    {
+      id: 20,
+      text: "Which line contains a wrong collocation?",
+      options: [
+        "raise awareness / take responsibility / submit an application",
+        "meet the deadline / make a reservation / pay attention",
+        "give permission / gain experience / have access",
+        "do a complaint / take responsibility / issue a refund"
+      ],
+      correct: 3,
+      explanation: "\"do a complaint\" is wrong; file/make a complaint."
+    },
+    {
+      id: 21,
+      text: "Which grouping is fully natural?",
+      options: [
+        "heavy rain / strong coffee / powerful tea",
+        "strong rain / powerful coffee / heavy tea",
+        "heavy rain / strong coffee / strong argument",
+        "big rain / strong coffee / strong noise"
+      ],
+      correct: 2,
+      explanation: "heavy rain; strong coffee; strong argument."
+    },
+    {
+      id: 22,
+      text: "Which combination is correct?",
+      options: [
+        "proud of / similar with / crowded by",
+        "proud for / similar to / crowded with",
+        "proud of / similar to / crowded with",
+        "proud at / similar to / crowded of"
+      ],
+      correct: 2,
+      explanation: "proud of; similar to; crowded with."
+    },
+    {
+      id: 23,
+      text: "Which set suits formal written English best?",
+      options: [
+        "adhere to the rules / meet the standards / take a risk assessment",
+        "adhere with the rules / meet standards / do a risk assessment",
+        "adhere to the rules / meet the standards / carry out a risk assessment",
+        "stick with rules / meet up the standards / make risk assessment"
+      ],
+      correct: 2,
+      explanation: "adhere to; meet the standards; carry out a risk assessment."
+    },
+    // Situational / analytical
+    {
+      id: 24,
+      text: "Email: “Your application will be reviewed once you ______ all required documents.”",
+      options: ["have met", "have submitted", "have done", "have attached up"],
+      correct: 1,
+      explanation: "submit documents; meet requirements."
+    },
+    {
+      id: 25,
+      text: "Lab notice: “All students must ______ the safety rules at all times.”",
+      options: ["agree", "accept", "comply with", "follow after"],
+      correct: 2,
+      explanation: "comply with the rules is formal and precise."
+    },
+    {
+      id: 26,
+      text: "“Do I ______ the requirements for the exchange program?”",
+      options: ["follow", "meet", "suit", "cover"],
+      correct: 1,
+      explanation: "meet the requirements."
+    },
+    {
+      id: 27,
+      text: "HR email: “If you wish to ______ a complaint, please contact HR.”",
+      options: ["do", "make", "file", "write up"],
+      correct: 2,
+      explanation: "file a complaint is the most formal/accurate."
+    },
+    {
+      id: 28,
+      text: "Library sign: “Please ______ to the guidelines when using the rooms.”",
+      options: ["adhere", "attach", "admit", "advance"],
+      correct: 0,
+      explanation: "adhere to the guidelines."
+    },
+    {
+      id: 29,
+      text: "Office: “We can’t ______ your payment because your details are incomplete.”",
+      options: ["process", "produce", "perform", "progress"],
+      correct: 0,
+      explanation: "process a payment."
+    },
+    {
+      id: 30,
+      text: "Most natural polite reply:",
+      options: [
+        "I will obey your request.",
+        "I will follow your order.",
+        "I will meet your requirement.",
+        "I will send it by Friday as requested."
+      ],
+      correct: 3,
+      explanation: "D is natural and context-appropriate."
+    },
+    {
+      id: 31,
+      text: "Sign: “Students are encouraged to ______ part in the volunteer camp.”",
+      options: ["make", "take", "join", "participate"],
+      correct: 1,
+      explanation: "take part in; only B fits the full chunk."
+    },
+    {
+      id: 32,
+      text: "Form: “Please ______ to the terms and conditions below.”",
+      options: ["agree with", "agree to", "agree on", "agree for"],
+      correct: 1,
+      explanation: "agree to the terms and conditions."
+    },
+    {
+      id: 33,
+      text: "“You may ______ from attending this workshop; it focuses on your exam.”",
+      options: ["win", "gain", "benefit", "profit"],
+      correct: 2,
+      explanation: "benefit from is the standard collocation."
+    },
+    {
+      id: 34,
+      text: "“I’m not ______ with the quality of the service.”",
+      options: ["satisfied", "pleased", "proud", "suitable"],
+      correct: 0,
+      explanation: "satisfied with."
+    },
+    {
+      id: 35,
+      text: "“The company will ______ clearer information and ______ all staff ______ handling inquiries.”",
+      options: [
+        "provide / train / on",
+        "offer / practice / for",
+        "give / exercise / about",
+        "supply / educate / in"
+      ],
+      correct: 0,
+      explanation: "provide information; train staff on handling..."
+    }
+  ];
+
+  // ========== DATA: OPEN-ENDED ==========
+  const openQuestions = [
+    {
+      id: 1,
+      prompt: "Students must ______ the safety regulations at all times.",
+      answers: ["follow", "strictly follow"],
+      explanation: "Strong options: follow / strictly follow the safety regulations."
+    },
+    {
+      id: 2,
+      prompt: "Please ______ attention to the instructions.",
+      answers: ["pay"],
+      explanation: "pay attention is the fixed collocation."
+    },
+    {
+      id: 3,
+      prompt: "She is responsible ___ organizing the school fair. (1 preposition)",
+      answers: ["for"],
+      explanation: "responsible for."
+    },
+    {
+      id: 4,
+      prompt: "We need to ______ a complaint about the noise in the dormitory.",
+      answers: ["file", "make"],
+      explanation: "file a complaint is ideal; make a complaint is also common."
+    },
+    {
+      id: 5,
+      prompt: "Check if you ______ the scholarship requirements before applying.",
+      answers: ["meet"],
+      explanation: "meet the requirements."
+    },
+    {
+      id: 6,
+      prompt: "Correct this: “interested on renewable energy”. Write the correct phrase.",
+      answers: ["interested in renewable energy", "interested in"],
+      explanation: "interested in."
+    },
+    {
+      id: 7,
+      prompt: "The school will ______ a refund if the camp is canceled.",
+      answers: ["issue"],
+      explanation: "issue a refund."
+    },
+    {
+      id: 8,
+      prompt: "Please ______ to the guidelines during the experiment.",
+      answers: ["adhere", "adhere to"],
+      explanation: "adhere to the guidelines."
+    },
+    {
+      id: 9,
+      prompt: "You can rely ___ your team members during the project. (1 preposition)",
+      answers: ["on"],
+      explanation: "rely on."
+    },
+    {
+      id: 10,
+      prompt: "Many students will ______ from joining the English camp.",
+      answers: ["benefit"],
+      explanation: "benefit from."
+    },
+    {
+      id: 11,
+      prompt: "Use a stronger collocation: “We will check your application.” (1–3 words to replace “check”).",
+      answers: ["review your application", "assess your application", "review the application", "assess the application"],
+      explanation: "review / assess your application are more formal."
+    },
+    {
+      id: 12,
+      prompt: "Late submissions may not be ______. (1 word)",
+      answers: ["accepted"],
+      explanation: "may not be accepted."
+    },
+    {
+      id: 13,
+      prompt: "They complained ___ the noise and applied ___ a room change. (2 prepositions)",
+      answers: ["about for"],
+      explanation: "complained about; applied for."
+    },
+    {
+      id: 14,
+      prompt: "The campaign aims to ______ awareness about cyberbullying.",
+      answers: ["raise"],
+      explanation: "raise awareness."
+    },
+    {
+      id: 15,
+      prompt: "Write one short sentence correctly using “take part in” about a school event.",
+      answers: ["take part in"],
+      explanation: "Any natural sentence containing 'take part in' is acceptable."
+    }
+  ];
+
+  // ========== RENDER MCQs ==========
+  const mcqContainer = document.getElementById("mcq-container");
+  mcqQuestions.forEach((q, idx) => {
+    const card = document.createElement("div");
+    card.className = "q-card";
+    card.id = `mcq-${q.id}`;
+
+    const label = document.createElement("div");
+    label.className = "q-label";
+    let band = "";
+    if (q.id <= 8) band = "K/Facts";
+    else if (q.id <= 15) band = "Guideline T/F";
+    else if (q.id <= 23) band = "Matching & Sets";
+    else band = "Context & Analytical";
+    label.textContent = `MCQ ${q.id} • ${band}`;
+    card.appendChild(label);
+
+    const text = document.createElement("div");
+    text.className = "q-text";
+    text.textContent = q.text;
+    card.appendChild(text);
+
+    const optsDiv = document.createElement("div");
+    optsDiv.className = "options";
+    q.options.forEach((opt, i) => {
+      const optLabel = document.createElement("label");
+      optLabel.className = "option";
+
+      const input = document.createElement("input");
+      input.type = "radio";
+      input.name = `mcq-${q.id}`;
+      input.value = i;
+
+      const span = document.createElement("span");
+      span.textContent = String.fromCharCode(65 + i) + ". " + opt;
+
+      optLabel.appendChild(input);
+      optLabel.appendChild(span);
+      optsDiv.appendChild(optLabel);
+    });
+    card.appendChild(optsDiv);
+
+    const expl = document.createElement("div");
+    expl.className = "explanation";
+    expl.id = `mcq-expl-${q.id}`;
+    expl.innerHTML = `<span>Why:</span> ${q.explanation}`;
+    card.appendChild(expl);
+
+    mcqContainer.appendChild(card);
+  });
+
+  // ========== RENDER OPEN-ENDED ==========
+  const openContainer = document.getElementById("open-container");
+  openQuestions.forEach(q => {
+    const card = document.createElement("div");
+    card.className = "open-card";
+    card.id = `open-${q.id}`;
+
+    const label = document.createElement("div");
+    label.className = "open-label";
+    label.textContent = `Q${q.id}`;
+    card.appendChild(label);
+
+    const text = document.createElement("div");
+    text.className = "open-text";
+    text.textContent = q.prompt;
+    card.appendChild(text);
+
+    const input = document.createElement("input");
+    input.type = "text";
+    input.className = "open-input";
+    input.id = `open-input-${q.id}`;
+    input.placeholder = "Type your answer here...";
+    card.appendChild(input);
+
+    const expl = document.createElement("div");
+    expl.className = "open-explanation";
+    expl.id = `open-expl-${q.id}`;
+    expl.innerHTML = `<span>Key idea:</span> ${q.explanation}`;
+    card.appendChild(expl);
+
+    openContainer.appendChild(card);
+  });
+
+  // ========== HELPERS ==========
+  function scrollToSection(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    window.scrollTo({
+      top: el.getBoundingClientRect().top + window.scrollY - 80,
+      behavior: "smooth"
+    });
+  }
+
+  function normalize(str) {
+    return (str || "").toString().trim().toLowerCase().replace(/\s+/g, " ");
+  }
+
+  // Flexible check for open-ended
+  function isOpenCorrect(user, q) {
+    const ans = normalize(user);
+    if (!ans) return false;
+
+    // Special pattern for Q13 (two prepositions)
+    if (q.id === 13) {
+      // Expect "about for" or similar with space/comma
+      return ans === "about for" || ans === "about, for";
+    }
+
+    // Special pattern Q15: must contain "take part in"
+    if (q.id === 15) {
+      return ans.includes("take part in");
+    }
+
+    // General: match any expected pattern
+    return q.answers.some(pat => {
+      const n = normalize(pat);
+      if (!n) return false;
+      // For very short patterns (1 word), allow exact or startsWith/contains where appropriate
+      if (!n.includes(" ")) {
+        // If answer is one token, use exact; else allow token presence.
+        if (!ans.includes(" ")) {
+          return ans === n;
+        } else {
+          return ans.split(/[ ,.;:()]+/).includes(n);
+        }
+      }
+      // For multi-word patterns, check substring
+      return ans.includes(n);
+    });
+  }
+
+  // ========== GRADING ==========
+  function gradeMCQs() {
+    let score = 0;
+    let attempted = 0;
+    const wrongItems = [];
+
+    mcqQuestions.forEach(q => {
+      const card = document.getElementById(`mcq-${q.id}`);
+      const expl = document.getElementById(`mcq-expl-${q.id}`);
+      card.classList.remove("correct", "incorrect");
+      expl.style.display = "none";
+
+      const selected = document.querySelector(`input[name="mcq-${q.id}"]:checked`);
+      if (selected) {
+        attempted++;
+        const val = parseInt(selected.value, 10);
+        if (val === q.correct) {
+          score++;
+          card.classList.add("correct");
+        } else {
+          card.classList.add("incorrect");
+          expl.style.display = "block";
+          wrongItems.push({
+            id: q.id,
+            text: q.text,
+            your: q.options[val],
+            correct: q.options[q.correct],
+            explanation: q.explanation
+          });
+        }
+      }
+    });
+
+    return { score, attempted, wrongItems };
+  }
+
+  function gradeOpen() {
+    let score = 0;
+    const wrongItems = [];
+
+    openQuestions.forEach(q => {
+      const card = document.getElementById(`open-${q.id}`);
+      const input = document.getElementById(`open-input-${q.id}`);
+      const expl = document.getElementById(`open-expl-${q.id}`);
+      card.classList.remove("correct", "incorrect");
+      expl.style.display = "none";
+
+      const user = input.value;
+      if (!user.trim()) {
+        // treat blank as wrong (but soft)
+        card.classList.add("incorrect");
+        expl.style.display = "block";
+        wrongItems.push({
+          id: q.id,
+          prompt: q.prompt,
+          your: "",
+          key: q.explanation
+        });
+        return;
+      }
+
+      if (isOpenCorrect(user, q)) {
+        score++;
+        card.classList.add("correct");
+      } else {
+        card.classList.add("incorrect");
+        expl.style.display = "block";
+        wrongItems.push({
+          id: q.id,
+          prompt: q.prompt,
+          your: user,
+          key: q.explanation
+        });
+      }
+    });
+
+    return { score, wrongItems };
+  }
+
+  function buildTagSummary(mcqWrong, openWrong, totalPercent) {
+    const tagBox = document.getElementById("tag-summary");
+    tagBox.innerHTML = "";
+
+    const tags = [];
+
+    // Simple heuristics: if certain question ranges are wrong, flag themes
+    const mcqWrongIds = mcqWrong.map(i => i.id);
+
+    function pushTag(label, cond) {
+      if (cond) tags.push(label);
+    }
+
+    pushTag("Verb–Noun Collocations", mcqWrongIds.some(id => id <= 8 || (id >=16 && id <=21) || id ===24 || id ===26 || id ===29 || id ===35));
+    pushTag("Adj–Prep Patterns", mcqWrongIds.some(id => [10,13,17,22,34].includes(id)));
+    pushTag("Verb–Prep / Prepositional Verbs", mcqWrongIds.some(id => [5,11,18,19,25,28,31,32,33].includes(id)));
+    pushTag("Register & Formal Style", mcqWrongIds.some(id => [3,7,19,23,27,30,35].includes(id)));
+    pushTag("Open-ended Precision", openWrong.length > 0);
+
+    if (totalPercent >= 90) {
+      tags.push("Elite TGAT1-ready");
+    } else if (totalPercent >= 80) {
+      tags.push("Near-elite: refine collocation detail");
+    } else {
+      tags.push("Foundation: focus on high-frequency chunks");
+    }
+
+    tags.forEach(t => {
+      const span = document.createElement("div");
+      span.className = "tag";
+      span.innerHTML = `<span class="bullet"></span>${t}`;
+      tagBox.appendChild(span);
+    });
+  }
+
+  function gradeAll() {
+    const mcq = gradeMCQs();
+    const open = gradeOpen();
+
+    const mcqScore = mcq.score;
+    const openScore = open.score;
+    const totalScore = mcqScore + openScore;
+
+    const mcqPercent = ((mcqScore / mcqQuestions.length) * 100).toFixed(1);
+    const openPercent = ((openScore / openQuestions.length) * 100).toFixed(1);
+    const totalPercent = ((totalScore / (mcqQuestions.length + openQuestions.length)) * 100).toFixed(1);
+
+    document.getElementById("mcq-score").textContent = `${mcqScore} / ${mcqQuestions.length}`;
+    document.getElementById("open-score").textContent = `${openScore} / ${openQuestions.length}`;
+    document.getElementById("total-score").textContent = `${totalScore} / ${mcqQuestions.length + openQuestions.length}`;
+
+    document.getElementById("mcq-percent").textContent = `Accuracy: ${isNaN(mcqPercent) ? "-" : mcqPercent + "%"}`;
+    document.getElementById("open-percent").textContent = `Accuracy: ${isNaN(openPercent) ? "-" : openPercent + "%"}`;
+    document.getElementById("total-percent").textContent = `Total: ${isNaN(totalPercent) ? "-" : totalPercent + "%"} • Elite goal ≥ 90%`;
+
+    // Build MCQ report
+    const mcqReport = document.getElementById("mcq-report");
+    mcqReport.innerHTML = "";
+    if (mcq.wrongItems.length === 0) {
+      mcqReport.textContent = "Excellent — all MCQ collocations are correct. You are operating at elite recognition level.";
+    } else {
+      mcq.wrongItems.forEach(item => {
+        const div = document.createElement("div");
+        div.innerHTML =
+          `<strong>MCQ ${item.id}:</strong> ${item.text}<br>` +
+          `<span style="color:${'#f97316'}">Your answer:</span> ${item.your}<br>` +
+          `<span style="color:${'#22c55e'}">Correct:</span> ${item.correct}<br>` +
+          `<span>Why:</span> ${item.explanation}<br><br>`;
+        mcqReport.appendChild(div);
+      });
+    }
+
+    // Build Open-ended report
+    const openReport = document.getElementById("open-report");
+    openReport.innerHTML = "";
+    if (open.wrongItems.length === 0) {
+      openReport.textContent = "All key chunks recalled accurately. Strong productive control of collocations.";
+    } else {
+      open.wrongItems.forEach(item => {
+        const div = document.createElement("div");
+        div.innerHTML =
+          `<strong>Q${item.id}:</strong> ${item.prompt}<br>` +
+          `<span style="color:${'#f97316'}">Your answer:</span> ${item.your || "(blank)"}<br>` +
+          `<span style="color:${'#22c55e'}">Expected focus:</span> ${item.key}<br><br>`;
+        openReport.appendChild(div);
+      });
+    }
+
+    buildTagSummary(mcq.wrongItems, open.wrongItems, parseFloat(totalPercent));
+
+    document.getElementById("report").style.display = "block";
+    scrollToSection("report");
+  }
+
+  function resetAll() {
+    // Reset MCQs
+    mcqQuestions.forEach(q => {
+      const selected = document.querySelectorAll(`input[name="mcq-${q.id}"]`);
+      selected.forEach(r => r.checked = false);
+      const card = document.getElementById(`mcq-${q.id}`);
+      const expl = document.getElementById(`mcq-expl-${q.id}`);
+      card.classList.remove("correct", "incorrect");
+      expl.style.display = "none";
+    });
+
+    // Reset open-ended
+    openQuestions.forEach(q => {
+      const input = document.getElementById(`open-input-${q.id}`);
+      const card = document.getElementById(`open-${q.id}`);
+      const expl = document.getElementById(`open-expl-${q.id}`);
+      input.value = "";
+      card.classList.remove("correct", "incorrect");
+      expl.style.display = "none";
+    });
+
+    // Reset report
+    document.getElementById("report").style.display = "none";
+    document.getElementById("mcq-score").textContent = "- / 35";
+    document.getElementById("open-score").textContent = "- / 15";
+    document.getElementById("total-score").textContent = "- / 50";
+    document.getElementById("mcq-percent").textContent = "Complete the test to view.";
+    document.getElementById("open-percent").textContent = "Complete the test to view.";
+    document.getElementById("total-percent").textContent = "Elite target: ≥ 90%";
+    document.getElementById("mcq-report").innerHTML = "";
+    document.getElementById("open-report").innerHTML = "";
+    document.getElementById("tag-summary").innerHTML = "";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+</script>
+</body>
+</html>
